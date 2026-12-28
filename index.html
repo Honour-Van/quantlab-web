@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0f16">
+  <title>QuantLab · 量化研究工作台</title>
+  <link rel="icon" href="./logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header><div class="wrap header-inner">
+    <a class="brand" href="#overview"><img width="36" height="36" src="./logo.svg" alt="">QuantLab</a>
+    <nav aria-label="研究工作台">
+      <a href="#overview" data-icon="grid">回测概览</a>
+      <a href="#compare" data-icon="compare">策略对比</a>
+      <a href="#trades" data-icon="orders">交易明细</a>
+      <a href="#data" data-icon="db">数据管理</a>
+    </nav>
+    <div class="header-tools">
+      <button class="icon help" data-action="help" data-icon="help" aria-label="使用指南" title="使用指南"></button>
+      <button class="primary" data-action="import" data-icon="upload">导入回测</button>
+    </div>
+  </div></header>
+  <main class="wrap" id="app"><p class="muted loading">正在读取回测归档…</p></main>
+  <footer class="wrap"><span>QuantLab · 量化研究工作台</span><span id="disclaimer">历史模拟仅供研究</span></footer>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <input type="file" id="import" hidden accept=".json,application/json">
+  <noscript>请启用 JavaScript 以载入研究工作台。</noscript>
+</body>
+</html>
