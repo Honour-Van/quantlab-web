@@ -1,0 +1,663 @@
+/* Keep the study and simulated market visually consistent, with separate controls. */
+nav a,
+#study-tools {
+  white-space: nowrap;
+}
+#method,
+.r-date,
+.dots,
+.caption,
+.r-link,
+.r-link span,
+.r-action,
+.dialog-head,
+.references,
+#subjects,
+.picker,
+.selected-bank dl div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#method {
+  padding: 7px 13px;
+  border: 1px solid #334155;
+  color: #c3cfdc;
+  border-radius: 8px;
+  font-size: 13px;
+}
+#method svg,
+.r-date svg {
+  width: 16px;
+  height: 16px;
+}
+#subjects {
+  padding: 4px;
+  background: #111a26;
+  border: 1px solid var(--line);
+  gap: 3px;
+  border-radius: 11px;
+}
+#subjects a {
+  font-weight: 550;
+  padding: 7px 17px;
+  color: var(--muted);
+  text-align: center;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+#subjects a[aria-current] {
+  background: #1b3d40;
+  color: var(--mint);
+}
+#study h1 {
+  letter-spacing: 0.01em;
+}
+#report,
+.r-grid,
+.legend,
+.r-summary {
+  display: grid;
+  gap: var(--space);
+  min-width: 0;
+}
+#report {
+  grid-template-columns: minmax(0, 1fr);
+}
+.r-grid {
+  grid-template-columns: minmax(0, 2.15fr) minmax(340px, 1fr);
+}
+.r-grid .panel-head {
+  align-items: flex-start;
+  padding-top: 22px;
+}
+.r-chart,
+.payments,
+.selected-bank {
+  display: flex;
+  flex-direction: column;
+}
+.r-chart h2 {
+  font-size: 19px;
+}
+.r-date {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 7px;
+  gap: 7px;
+}
+.r-date svg {
+  width: 15px;
+}
+.r-chart .segments button {
+  padding: 6px 13px;
+}
+.tag {
+  font:
+    500 12px/1.4 ui-monospace,
+    monospace;
+  letter-spacing: 0.02em;
+  border-radius: 5px;
+  background: #1e2a3a;
+  padding: 3px 7px;
+  color: #b1c3dc;
+}
+.legend {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 2px var(--space) 0;
+  gap: 0;
+}
+.legend > div {
+  color: #b8c5d7;
+  font-size: 13px;
+  line-height: 1.4;
+  padding-left: clamp(20px, 3.3vw, 52px);
+  border-left: 1px solid var(--line);
+}
+.legend > div:first-child {
+  border: 0;
+  padding: 0;
+}
+.key {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 8px;
+  background: currentColor;
+  flex-shrink: 0;
+  vertical-align: 1px;
+}
+.key-0,
+.color-0,
+.paid b,
+.selected-bank strong {
+  color: var(--mint);
+}
+.key-1,
+.color-1 {
+  color: var(--blue);
+}
+.key-2,
+.color-2 {
+  color: var(--gold);
+}
+.key.neg {
+  color: var(--red);
+}
+.legend b,
+.paid b,
+.selected-bank strong,
+.r-summary b {
+  display: block;
+  font-size: clamp(24px, 2.1vw, 32px);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  font-weight: 625;
+  margin-top: 5px;
+}
+.plot {
+  position: relative;
+  min-width: 0;
+  touch-action: pan-y;
+}
+.plot > svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.plot text {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.plot text:not([fill]) {
+  fill: var(--muted);
+}
+.plot .cursor text:not([fill]) {
+  fill: var(--text);
+}
+.tip {
+  fill: #0b121ef5;
+  stroke: #3b4f68;
+}
+#performance {
+  flex: 1;
+  min-height: clamp(245px, 20vw, 338px);
+  cursor: crosshair;
+  margin: 15px var(--space) 18px 13px;
+}
+.payments .panel-head {
+  align-items: center;
+}
+.paid {
+  margin: 10px var(--space) 0;
+  color: var(--muted);
+}
+.paid b {
+  color: var(--text);
+  font-size: 32px;
+}
+.paid small {
+  letter-spacing: normal;
+}
+#payments {
+  flex: 1;
+  min-height: 188px;
+  margin: 20px 14px;
+}
+.caption {
+  border-top: 1px solid var(--line);
+  padding: 14px var(--space);
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.caption b {
+  font-weight: 500;
+  color: var(--text);
+}
+.r-link {
+  padding: 18px var(--space);
+  justify-content: space-between;
+  background: linear-gradient(105deg, #102a2d, #131e2c 72%);
+  border-color: #244344;
+}
+.r-link span {
+  color: var(--mint);
+  white-space: nowrap;
+  font-weight: 550;
+}
+.r-link p {
+  color: #b4c4d1;
+  margin-top: 5px;
+  font-size: 13px;
+}
+.r-link h2 {
+  font-size: 16px;
+}
+#study .scroll,
+#study-dialog .scroll {
+  border-radius: 0 0 13px 13px;
+  scrollbar-width: thin;
+  scrollbar-color: #40546b transparent;
+}
+#study .panel:has(> .caption) .scroll {
+  border-radius: 0;
+}
+#study table {
+  font-variant-numeric: tabular-nums;
+}
+#study td:first-child,
+#study th:first-child {
+  background: var(--surface);
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+#study th:first-child {
+  background: #101722;
+}
+#study td,
+#study th {
+  padding-block: 14px;
+}
+.payments .caption {
+  padding-block: 16px;
+}
+.dots {
+  font-size: 12px;
+  color: var(--muted);
+  gap: 0;
+  padding-top: 6px;
+}
+.dots .neg {
+  margin-left: 16px;
+}
+#scatter {
+  margin: 2px var(--space) 0 12px;
+  min-height: 240px;
+  flex: 1;
+}
+#scatter [data-dot] {
+  cursor: pointer;
+}
+#scatter .locator {
+  pointer-events: none;
+}
+.axis {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  margin: 5px 0 15px;
+}
+.picker {
+  position: relative;
+}
+.picker select {
+  padding: 0 32px 0 12px;
+}
+.picker svg,
+#study .filters .picker svg {
+  position: absolute;
+  left: auto;
+  right: 10px;
+  pointer-events: none;
+  color: var(--muted);
+  width: 16px;
+}
+.selected-bank .panel-head {
+  align-items: center;
+  padding-bottom: 10px;
+}
+.selected-bank select {
+  font-weight: 600;
+  font-size: 16px;
+}
+#selection {
+  padding: 0 var(--space) var(--space);
+}
+.selected-bank strong {
+  font-size: 33px;
+}
+.selected-bank dl {
+  margin: 14px 0 18px;
+}
+.selected-bank dl div {
+  padding: 7px 0;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+}
+.selected-bank dt,
+.r-summary span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.selected-bank dd {
+  margin: 0;
+}
+.r-action {
+  padding: 9px 16px;
+  background: #1b393a;
+  color: var(--mint);
+  width: 100%;
+  justify-content: center;
+  border-radius: 8px;
+  font-weight: 550;
+}
+.r-summary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  padding: 22px 0;
+}
+.r-summary > div {
+  padding-inline: var(--space);
+}
+.r-summary > div + div {
+  border-left: 1px solid var(--line);
+}
+.r-summary b {
+  font-size: clamp(21px, 1.8vw, 29px);
+  color: #dfecf9;
+}
+.r-summary > div:first-child b {
+  color: var(--mint);
+}
+.r-context {
+  font-size: 13px;
+  color: #b1c0d2;
+  padding: 0 var(--space) 16px;
+  line-height: 1.75;
+}
+#bank-rows tr[data-row] {
+  cursor: pointer;
+}
+#bank-rows th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#bank-rows th[aria-sort='ascending'],
+#bank-rows th[aria-sort='descending'],
+#study td sup {
+  color: var(--mint);
+}
+#bank-rows svg {
+  width: 15px;
+  height: 15px;
+  vertical-align: middle;
+}
+#bank-rows td:last-child {
+  color: var(--muted);
+}
+#bank-rows td:first-child small {
+  font-size: 12px;
+  margin-left: 8px;
+  letter-spacing: 0.03em;
+}
+#bank-rows td button {
+  font-weight: 550;
+}
+#study-dialog {
+  width: min(780px, 94vw);
+  padding: 0;
+  max-height: 86dvh;
+  overscroll-behavior: contain;
+}
+.dialog-head {
+  position: sticky;
+  top: 0;
+  padding: 15px 22px;
+  background: var(--surface);
+  justify-content: space-between;
+  z-index: 1;
+  border-bottom: 1px solid var(--line);
+}
+.dialog-head button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  background: #1d2836;
+  border-radius: 8px;
+}
+#dialog-body {
+  padding: 0 22px 18px;
+}
+#dialog-body p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #bdcadb;
+  margin-block: 14px;
+  overflow-wrap: anywhere;
+}
+#dialog-body h3 {
+  margin: 20px 0 10px;
+  font-size: 16px;
+}
+#dialog-body th,
+#dialog-body td {
+  padding: 10px 12px;
+}
+#dialog-body small {
+  font-weight: 400;
+  color: var(--muted);
+}
+.references {
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+@media (hover: hover) {
+  #method:hover,
+  #subjects a:hover,
+  .dialog-head button:hover,
+  #bank-rows th button:hover,
+  #bank-rows tr:hover button {
+    color: var(--mint);
+  }
+  .r-link:hover {
+    border-color: #398977;
+  }
+  .r-action:hover {
+    background: #21534f;
+  }
+  #study tr:hover td:first-child {
+    background: #182535;
+  }
+  #scatter [data-dot]:hover circle {
+    stroke: var(--text);
+  }
+  #study-dialog .link:hover {
+    text-decoration: underline;
+  }
+}
+@media (max-width: 1030px) {
+  .r-grid {
+    grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  }
+  .r-chart .segments button {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .top {
+    gap: 25px;
+  }
+  nav {
+    gap: 16px;
+  }
+}
+@media (max-width: 880px) {
+  .r-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #performance {
+    min-height: 276px;
+  }
+  #payments {
+    min-height: 156px;
+  }
+  .paid {
+    margin-top: 0;
+  }
+  .payments .panel-head {
+    padding-bottom: 8px;
+  }
+  .paid b {
+    font-size: 26px;
+  }
+  #subjects a {
+    padding-inline: 13px;
+  }
+  nav {
+    gap: 11px;
+  }
+  nav a {
+    gap: 5px;
+  }
+  .top {
+    gap: 14px;
+  }
+  .brand {
+    font-size: 20px;
+    gap: 5px;
+  }
+  .right {
+    gap: 8px;
+  }
+}
+@media (max-width: 700px) {
+  .top {
+    gap: 6px;
+  }
+  nav {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  nav a {
+    padding-inline: 0;
+  }
+  #subjects {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+  #subjects a {
+    padding: 8px 0;
+    font-size: 13px;
+  }
+  #study .headline {
+    gap: 13px;
+  }
+  #study .panel-head {
+    padding-block: 15px;
+  }
+  #study .panel-head > small {
+    font-size: 12px;
+  }
+  #method {
+    padding: 6px 10px;
+  }
+  .r-chart h2 {
+    font-size: 17px;
+  }
+  .r-date {
+    font-size: 12px;
+  }
+  .r-chart .segments {
+    width: 100%;
+  }
+  .r-chart .segments button {
+    flex: 1;
+  }
+  .legend > div {
+    font-size: 12px;
+    padding-left: 12px;
+  }
+  .legend b {
+    font-size: clamp(17px, 4.7vw, 23px);
+  }
+  .key {
+    width: 7px;
+    height: 7px;
+    margin-right: 5px;
+  }
+  #performance {
+    min-height: 228px;
+    margin: 10px 12px 12px 4px;
+  }
+  .plot text {
+    font-size: 11px;
+  }
+  #payments {
+    margin: 10px 9px 12px;
+  }
+  .r-link {
+    flex-wrap: wrap;
+  }
+  #scatter {
+    margin-left: 0;
+  }
+  .axis {
+    margin-bottom: 12px;
+  }
+  .r-banks .filters {
+    width: 100%;
+  }
+  .r-summary {
+    padding: 15px 0;
+  }
+  .r-summary > div {
+    padding-inline: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .r-summary b {
+    font-size: 17px;
+  }
+  .r-summary span,
+  .caption {
+    font-size: 12px;
+  }
+  #study th,
+  #study td {
+    font-size: 13px;
+    padding: 11px 12px;
+  }
+  #study td:first-child,
+  #study th:first-child {
+    box-shadow: 1px 0 0 var(--line);
+  }
+  #bank-rows td:first-child small {
+    display: block;
+    margin: 0;
+    text-align: left;
+  }
+  #dialog-body {
+    padding: 0 14px 10px;
+  }
+  .dialog-head {
+    padding: 10px 14px;
+  }
+  .r-context {
+    font-size: 12px;
+  }
+}
+@media (max-width: 375px) {
+  nav a {
+    font-size: 13px;
+  }
+  nav a svg {
+    width: 15px;
+  }
+  #subjects a {
+    font-size: 12px;
+  }
+  .legend > div {
+    padding-left: 6px;
+  }
+  #payments text {
+    font-size: 10px;
+  }
+}

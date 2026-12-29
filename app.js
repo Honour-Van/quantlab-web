@@ -1,4 +1,5 @@
 import { readQuotes, marketAlerts, direction, pct, price, volume } from './data.js'
+import { showStudy, leaveStudy } from './research.js'
 import { spark, drawChart } from './charts.js'
 
 const $ = (id) => document.getElementById(id)
@@ -14,6 +15,7 @@ let feed,
   page = 1,
   focusDay = ''
 const pageSize = 8
+const marketPage = () => ['#market', '#alerts'].includes(location.hash)
 const alertsPage = () => location.hash === '#alerts'
 const pressed = (active) => 'aria-pressed="' + active + '"'
 const icons = {
@@ -128,15 +130,11 @@ function alertsView(alerts) {
 
 let observer
 function render() {
-  if (!feed) return
+  if (!feed || !marketPage()) return
   observer?.disconnect()
   const alertsOnly = alertsPage()
   $('title').textContent = alertsOnly ? '交易提示' : '近期行情'
   document.title = 'QuantLab · ' + $('title').textContent
-  for (const link of document.querySelectorAll('nav a')) {
-    if (link.hash === (alertsOnly ? '#alerts' : '#market')) link.setAttribute('aria-current', 'page')
-    else link.removeAttribute('aria-current')
-  }
   const quotes = matches()
   if (!quotes.length) {
     view.innerHTML =
@@ -193,15 +191,37 @@ async function reload() {
     $('reload').disabled = false
   }
 }
-window.addEventListener('hashchange', () => {
+function route() {
+  const market = marketPage()
+  const active = market ? location.hash : '#research'
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hash === active) link.setAttribute('aria-current', 'page')
+    else link.removeAttribute('aria-current')
+  }
+  for (const id of ['study', 'study-tools', 'study-note']) $(id).hidden = market
+  for (const id of ['market-panel', 'market-tools', 'notice']) $(id).hidden = !market
+  $('foot-label').textContent = market ? 'QuantLab · 日频行情' : 'QuantLab · 红利研究'
+  observer?.disconnect()
+  window.scrollTo(0, 0)
+  if (!market) {
+    reset()
+    showStudy()
+    return
+  }
+  leaveStudy()
+  if (!feed) {
+    document.title = 'QuantLab · ' + (alertsPage() ? '交易提示' : '近期行情')
+    if (!$('reload').disabled) reload()
+    return
+  }
   if (alertsPage()) {
     reset()
     kind = 'all'
   }
   render()
   if (!alertsPage() && focusDay) $('chart')?.scrollIntoView({ block: 'center' })
-  else window.scrollTo(0, 0)
-})
+}
+window.addEventListener('hashchange', route)
 search.oninput = asof.onchange = () => {
   reset()
   render()
@@ -243,4 +263,4 @@ view.addEventListener('click', (e) => {
   render()
   if (d.event || d.date) $('chart')?.scrollIntoView({ block: 'center', behavior: 'smooth' })
 })
-reload()
+route()
